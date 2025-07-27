@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
-import AuthContext from "../../Auth/AuthContext";
+import AuthContext from "../../../Auth/AuthContext";
 import Swal from "sweetalert2";
 import { Link } from "react-router-dom";
 

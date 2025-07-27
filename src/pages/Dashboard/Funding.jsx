@@ -1,8 +1,8 @@
 // src/pages/Dashboard/Funding.jsx
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../Hooks/AxiosSecure";
 
 const Funding = () => {
     const axiosSecure = useAxiosSecure();

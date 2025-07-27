@@ -1,6 +1,6 @@
 // src/pages/Dashboard/Admin/AddBlog.jsx
 import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import useAxiosSecure from '../../../Hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 import JoditEditor from 'jodit-react';

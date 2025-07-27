@@ -1,133 +1,265 @@
-import React, { useContext } from 'react';
-import { FaGooglePlus } from "react-icons/fa6";
-import { Link, useLocation, useNavigate } from 'react-router';
-import Swal from 'sweetalert2';
-import AuthContext from '../../Auth/AuthContext';
+// src/pages/Signup/Signup.jsx
+import React, { useContext, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import AuthContext from "../../Auth/AuthContext";
+import useAxiosPublic from "../../Hooks/useAxiosPublic";
+import Swal from "sweetalert2";
+
+const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const districts = ["Dhaka", "Chattogram", "Rajshahi"];
+const upazilas = {
+    Dhaka: ["Dhanmondi", "Gulshan", "Mirpur"],
+    Chattogram: ["Pahartali", "Kotwali", "Double Mooring"],
+    Rajshahi: ["Bagmara", "Paba", "Tanore"],
+};
 
 const Signup = () => {
-    const { userRegistration, registrationWithGoogleMama, loading, user } = useContext(AuthContext);
+    const { userRegistration, registrationWithGoogleMama } = useContext(AuthContext);
+    const axiosPublic = useAxiosPublic();
     const navigate = useNavigate();
-    const location = useLocation();
-    const from = location.state || '/';
 
-    const handleRegistration = (e) => {
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+        avatar: "",
+        bloodGroup: "",
+        district: "",
+        upazila: "",
+    });
+    const [uploading, setUploading] = useState(false);
+
+    const handleChange = e => {
+        const { name, value } = e.target;
+        setForm(f => ({ ...f, [name]: value }));
+    };
+
+    const handleImageUpload = async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        setUploading(true);
+        const data = new FormData();
+        data.append("image", file);
+        try {
+            const res = await fetch(
+                `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGEBB_KEY}`,
+                { method: "POST", body: data }
+            );
+            const result = await res.json();
+            if (result.success) {
+                setForm(f => ({ ...f, avatar: result.data.url }));
+                Swal.fire("Uploaded!", "Avatar uploaded successfully.", "success");
+            }
+        } catch {
+            Swal.fire("Upload Failed", "Could not upload avatar.", "error");
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const handleSubmit = async e => {
         e.preventDefault();
-        const form = e.target;
-        const name = form.name.value;
-        const email = form.email.value;
-        const password = form.password.value;
-        const photourl = form.photourl?.value;
-        console.log(name, email, password, photourl);
-        if (!/[A-Z]/.test(password)) {
+        const {
+            name,
+            email,
+            password,
+            confirmPassword,
+            avatar,
+            bloodGroup,
+            district,
+            upazila,
+        } = form;
 
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: 'your password must contain Uppercase letter',
-            });
-            return;
+        if (
+            !name ||
+            !email ||
+            !password ||
+            !confirmPassword ||
+            !avatar ||
+            !bloodGroup ||
+            !district ||
+            !upazila
+        ) {
+            return Swal.fire("Missing Fields", "Please fill in all fields.", "error");
         }
-        if (!/[a-z]/.test(password)) {
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: 'your password must Lowercase letter',
-            });
-            return;
-        }
-        if (password.length < 6) {
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: 'your password must be atleat 6 caracters',
-            });
-            return;
+        if (password !== confirmPassword) {
+            return Swal.fire("Password Mismatch", "Passwords must match.", "error");
         }
 
-        userRegistration(email, password)
-            .then(result => {
-                console.log(result);
-                Swal.fire({
-                    title: "Welcome!",
-                    text: "Login Successfull",
-                    icon: "success"
-                })
-                navigate(from, { replace: true })
-            }).catch(error => {
-                Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: error.message
-                });
-            })
+        try {
+            // Firebase signup
+            await userRegistration(email, password);
 
-    }
-    const handleSignUpWithGoogle = () => {
-        registrationWithGoogleMama()
-            .then(result => {
-                console.log(result);
-                Swal.fire({
-                    title: "Welcome!",
-                    text: "Login Successfull",
-                    icon: "success"
-                })
-                navigate(from, { replace: true })
+            // Save user to backend
+            const userData = {
+                name,
+                email,
+                avatar,
+                bloodGroup,
+                district,
+                upazila,
+            };
+            const res = await axiosPublic.post("/api/register", userData);
+            if (res.data.insertedId) {
+                Swal.fire("Success", "Account created! Please log in.", "success");
+                navigate("/login");
+            }
+        } catch (err) {
+            Swal.fire("Registration Failed", err.message, "error");
+        }
+    };
 
-            }).catch(error => {
-                Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: error.message
-                });
-            })
-    }
     return (
-        <div className='h-screen w-screen flex'>
-            <div className='h-full'>
-                <img src="/login.jpg" alt="" className='hidden lg:h-screen lg:flex' />
-            </div>
-            <div className='flex-1 p-8'>
-                <div className=''>
-                    <div className='flex justify-between '>
-                        <h2 className='text-4xl font-bold'><span>r</span>ecom</h2>
-                        <p className='text-lg'>Already have an account? {" "} <Link to='/login'><span className='cursor-pointer underline text-blue-500'>Sign in</span></Link></p>
+        <div className="min-h-screen flex items-center justify-center bg-base-200">
+            <div className="w-full max-w-lg bg-base-100 p-8 rounded shadow">
+                <h2 className="text-2xl font-bold mb-6 text-center">Sign Up</h2>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                        <label className="label">Full Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            value={form.name}
+                            onChange={handleChange}
+                            required
+                            className="input input-bordered w-full"
+                        />
                     </div>
-                    <div className='mt-20 mb-10'>
-                        <h1 className='text-5xl font-bold'>Sign Up For Free</h1>
-                        <p className='mt-2 text-xl'>Find trusted product recommendations from real people.</p>
+                    <div>
+                        <label className="label">Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            value={form.email}
+                            onChange={handleChange}
+                            required
+                            className="input input-bordered w-full"
+                        />
                     </div>
-                    <div className='w-full'>
-                        <form onSubmit={handleRegistration}>
-                            <div className='flex gap-8'>
-                                <fieldset className="fieldset w-full">
-                                    <legend className="fieldset-legend">Name</legend>
-                                    <input type="text" className="input w-full  border-2 focus:outline-0 text-lg p-4" placeholder="Type here" name='name' />
-                                </fieldset>
-                                <fieldset className="fieldset w-full">
-                                    <legend className="fieldset-legend">Photo Url</legend>
-                                    <input type="text" className="input w-full  border-2 focus:outline-0 text-lg p-4" placeholder="Type here" name='photourl' />
-                                </fieldset>
-                            </div>
-                            <div className='flex gap-8'>
-                                <fieldset className="fieldset w-full">
-                                    <legend className="fieldset-legend">Email</legend>
-                                    <input type="email" className="input w-full  border-2 focus:outline-0 text-lg p-4" placeholder="Type here" name='email' />
-                                </fieldset>
-                                <fieldset className="fieldset w-full">
-                                    <legend className="fieldset-legend">Password</legend>
-                                    <input type="text" className="input w-full  border-2 focus:outline-0 text-lg p-4" placeholder="Type here" name='password' />
-                                </fieldset>
-                            </div>
-                            <input type="submit" value="Signup" className='mt-4 border-2 px-8 py-2 rounded-full font-semibold text-white bg-[#180d38] cursor-pointer active:scale-95 ' />
-                        </form>
-                        <div className='mt-20 flex gap-8 items-center '>
-                            <span className='text-lg'>OR SIGN IN WITH:</span>
-                            <button onClick={handleSignUpWithGoogle} className='cursor-pointer active:scale-95 transition-all p-4 bg-gray-300 rounded-full'>
-                                <FaGooglePlus size={30} />
-                            </button>
+                    <div>
+                        <label className="label">Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            value={form.password}
+                            onChange={handleChange}
+                            required
+                            className="input input-bordered w-full"
+                        />
+                    </div>
+                    <div>
+                        <label className="label">Confirm Password</label>
+                        <input
+                            type="password"
+                            name="confirmPassword"
+                            value={form.confirmPassword}
+                            onChange={handleChange}
+                            required
+                            className="input input-bordered w-full"
+                        />
+                    </div>
+                    <div>
+                        <label className="label">Avatar</label>
+                        <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                            className="file-input file-input-bordered w-full"
+                        />
+                        {uploading && <p className="text-sm text-gray-500 mt-1">Uploading...</p>}
+                        {form.avatar && (
+                            <img
+                                src={form.avatar}
+                                alt="avatar preview"
+                                className="mt-2 w-20 h-20 rounded-full object-cover"
+                            />
+                        )}
+                    </div>
+                    <div>
+                        <label className="label">Blood Group</label>
+                        <select
+                            name="bloodGroup"
+                            value={form.bloodGroup}
+                            onChange={handleChange}
+                            className="select select-bordered w-full"
+                            required
+                        >
+                            <option value="" disabled>
+                                Select a group
+                            </option>
+                            {bloodGroups.map(bg => (
+                                <option key={bg} value={bg}>
+                                    {bg}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="label">District</label>
+                            <select
+                                name="district"
+                                value={form.district}
+                                onChange={handleChange}
+                                className="select select-bordered w-full"
+                                required
+                            >
+                                <option value="" disabled>
+                                    Select district
+                                </option>
+                                {districts.map(d => (
+                                    <option key={d} value={d}>
+                                        {d}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="label">Upazila</label>
+                            <select
+                                name="upazila"
+                                value={form.upazila}
+                                onChange={handleChange}
+                                className="select select-bordered w-full"
+                                required
+                            >
+                                <option value="" disabled>
+                                    Select upazila
+                                </option>
+                                {(upazilas[form.district] || []).map(u => (
+                                    <option key={u} value={u}>
+                                        {u}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
                     </div>
-                </div>
+                    <button type="submit" className="btn btn-primary w-full">
+                        Sign Up
+                    </button>
+                </form>
+                <div className="divider">OR</div>
+                <button
+                    onClick={async () => {
+                        try {
+                            await registrationWithGoogleMama();
+                            Swal.fire("Welcome!", "Logged in with Google.", "success");
+                            navigate("/dashboard");
+                        } catch (err) {
+                            Swal.fire("Google Signup Failed", err.message, "error");
+                        }
+                    }}
+                    className="btn btn-outline w-full"
+                >
+                    Continue with Google
+                </button>
+                <p className="text-center mt-4">
+                    Already have an account?{" "}
+                    <Link to="/login" className="text-primary font-semibold">
+                        Log in
+                    </Link>
+                </p>
             </div>
         </div>
     );
