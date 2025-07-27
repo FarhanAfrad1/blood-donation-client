@@ -1,83 +1,98 @@
-import React, { Suspense } from 'react';
-import {
-    createBrowserRouter,
-} from "react-router"
+import React from 'react';
+import { createBrowserRouter } from 'react-router-dom';
+
+// Layouts
 import Layout from '../Layout/Layout';
-import Home from '../pages/Home/Home';
-import MyQueries from '../pages/My Queries/MyQueries';
-import MyRecommendations from '../pages/My recommendations/MyRecommendations';
-import Queries from '../pages/Queries/Queries';
-import RecomForMe from '../pages/RecomForMe/RecomForMe';
-import Login from '../pages/Login/Login';
-import Signup from '../pages/Signup/Signup';
-import AddQueries from '../pages/Queries/AddQueries';
-import QueryDetails from '../pages/Queries/QueryDetails';
-import UpdateQuery from '../pages/Queries/UpdateQuery';
+import DashboardLayout from '../Layout/DashboardLayout';
+
+// Auth
 import PrivateRoute from '../PrivateRoute/PrivateRoute';
+
+// Error
 import ErrorPage from '../ErrorPage/ErrorPage';
 
+// Public Pages
+import Home from '../pages/Home/Home';
+import Login from '../pages/Login/Login';
+import Signup from '../pages/Signup/Signup';
+import Blogs from '../pages/Blogs/Blogs';
+import BlogDetails from '../pages/Blogs/BlogDetails';
+import Search from '../pages/Search/Search';
+import DonationRequests from '../pages/Donations/DonationRequests';
+import DonationRequestDetails from '../pages/Donations/DonationRequestDetails';
 
+// Dashboard Pages (Private)
+import DashboardHome from '../pages/Dashboard/Home';
+import Profile from '../pages/Dashboard/Profile';
+import CreateDonationRequest from '../pages/Dashboard/Donor/CreateDonationRequest';
+import MyDonationRequests from '../pages/Dashboard/Donor/MyDonationRequests';
+import AllUsers from '../pages/Dashboard/Admin/AllUsers';
+import AllDonations from '../pages/Dashboard/Admin/AllDonations';
+import ContentManagement from '../pages/Dashboard/Admin/ContentManagement';
+import AddBlog from '../pages/Dashboard/Admin/AddBlog';
+import Funding from '../pages/Dashboard/Funding';
 
 const Router = createBrowserRouter([
     {
-        path: "/",
-        element: <Layout></Layout>,
-        errorElement: <ErrorPage></ErrorPage>,
-        children: ([
-            {
-                index: true,
-                path: '/',
-                loader: () => fetch('https://product-recommendation-server-beige.vercel.app/queries'),
-                element: <Home></Home>
-            },
-            {
-                path: '/queries',
-                element: <Queries></Queries>
-            },
-            {
-                path: '/recomforme',
-                element: <PrivateRoute>
-                    <RecomForMe></RecomForMe>
-                </PrivateRoute>
-            },
-            {
-                path: '/myqueries',
-                element: <PrivateRoute>
+        path: '/',
+        element: <Layout />,
+        errorElement: <ErrorPage />,
+        children: [
+            // Home Page
+            { index: true, element: <Home /> },
 
-                    <MyQueries></MyQueries>
-                </PrivateRoute>
-            },
-            {
-                path: '/myrecom',
-                element: <PrivateRoute>
-                    <MyRecommendations></MyRecommendations>
-                </PrivateRoute>
-            },
-            {
-                path: '/addqueries',
-                element: <PrivateRoute>
+            // Public Pages
+            { path: '/donation-requests', element: <DonationRequests /> },
+            { path: '/blogs', element: <Blogs /> },
+            { path: '/blog/:id', element: <BlogDetails /> },
+            { path: '/search', element: <Search /> },
 
-                    <AddQueries></AddQueries>
-                </PrivateRoute>
-            },
+            // Private Donation Request Details Page
             {
-                path: '/querydetails/:id',
-                element: <QueryDetails></QueryDetails>
-            },
-            {
-                path: '/updatequery/:id',
-                element: <UpdateQuery></UpdateQuery>
+                path: '/donation-request/:id',
+                element: (
+                    <PrivateRoute>
+                        <DonationRequestDetails />
+                    </PrivateRoute>
+                ),
             }
-
-        ])
+        ]
     },
     {
         path: '/login',
-        element: <Login></Login>
+        element: <Login />
     },
     {
         path: '/signup',
-        element: <Signup></Signup>
+        element: <Signup />
+    },
+    {
+        path: '/dashboard',
+        element: (
+            <PrivateRoute>
+                <DashboardLayout />
+            </PrivateRoute>
+        ),
+        children: [
+            // Dashboard Home (all roles)
+            { index: true, element: <DashboardHome /> },
+
+            // Profile Page (all roles)
+            { path: 'profile', element: <Profile /> },
+
+            // Donor-only
+            { path: 'create-donation-request', element: <CreateDonationRequest /> },
+            { path: 'my-donation-requests', element: <MyDonationRequests /> },
+
+            // Admin-only
+            { path: 'all-users', element: <AllUsers /> },
+            { path: 'all-blood-donation-request', element: <AllDonations /> },
+            { path: 'content-management', element: <ContentManagement /> },
+            { path: 'content-management/add-blog', element: <AddBlog /> },
+
+            // All roles (Funding Page)
+            { path: 'funding', element: <Funding /> }
+        ]
     }
 ]);
 
