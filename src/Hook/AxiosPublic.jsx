@@ -1,11 +1,12 @@
-import React from 'react';
+// src/Hooks/useAxiosPublic.js
+import axios from "axios";
 
-const AxiosPublic = () => {
-    return (
-        <div>
+const useAxiosPublic = () => {
+    const instance = axios.create({
+        baseURL: "http://localhost:3000",
+    });
 
-        </div>
-    );
+    return instance;
 };
 
-export default AxiosPublic;
+export default useAxiosPublic;
