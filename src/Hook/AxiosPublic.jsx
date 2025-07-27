@@ -1,4 +1,4 @@
-// src/Hooks/useAxiosPublic.js
+
 import axios from "axios";
 
 const useAxiosPublic = () => {

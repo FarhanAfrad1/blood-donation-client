@@ -1,4 +1,3 @@
-// src/Hooks/useAxiosSecure.js
 import axios from "axios";
 import { useContext, useEffect, useState } from "react";
 import AuthContext from "../Auth/AuthContext";
