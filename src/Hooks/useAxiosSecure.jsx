@@ -9,27 +9,26 @@ const useAxiosSecure = () => {
     // const [instance, setInstance] = useState(null);
 
     // useEffect(() => {
-    // const createInstance = async () => {
-    //     if (user) {
+    //     const createInstance = async () => {
+    //         if (user) {
+    //             try {
+    //                 const token = await user.getIdToken(); // 🔒 get fresh token
 
-    //         try {
-    //             const token = await getIdToken(auth.currentUser, true); // 🔒 get fresh token
 
-
-    //             const secureAxios = axios.create({
-    //                 baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
-    //                 headers: {
-    //                     authorization: `Bearer ${token}`,
-    //                 },
-    //             });
-    //             setInstance(secureAxios);
-    //         } catch (error) {
-    //             console.error("Error generating token:", error);
+    //                 const secureAxios = axios.create({
+    //                     baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
+    //                     headers: {
+    //                         authorization: `Bearer ${token}`,
+    //                     },
+    //                 });
+    //                 setInstance(secureAxios);
+    //             } catch (error) {
+    //                 console.error("Error generating token:", error);
+    //             }
     //         }
-    //     }
-    // };
+    //     };
 
-    // createInstance();
+    //     createInstance();
     // }, [user]);
     const instance = axios.create({
         baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
@@ -37,7 +36,7 @@ const useAxiosSecure = () => {
             authorization: `Bearer ${user.accessToken}`,
         },
     });
-    console.log(instance)
+    // console.log(instance)
     return instance;
 };
 

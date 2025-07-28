@@ -18,7 +18,7 @@ const MyDonationRequests = () => {
         queryKey: ["my-donation-requests", user?.email],
         enabled: !!user?.email && !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get(`/donation-requests?email=${user.email}`);
+            const res = await axiosSecure.get(`/api/donations?email=${user.email}`);
             return res.data;
         },
     });

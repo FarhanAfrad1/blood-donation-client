@@ -61,7 +61,7 @@ const CreateDonationRequest = () => {
         };
 
         try {
-            const res = await axiosSecure.post("/donation-requests", newRequest);
+            const res = await axiosSecure.post("/api/donations", newRequest);
             if (res.data.insertedId) {
                 Swal.fire({
                     icon: "success",

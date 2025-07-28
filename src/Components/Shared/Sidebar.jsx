@@ -17,28 +17,31 @@ const Sidebar = () => {
             <h2 className="text-2xl font-bold mb-6 text-primary">Dashboard</h2>
 
             {/* Common for All Roles */}
-            <NavLink to="/dashboard" className="btn btn-ghost justify-start">
-                <FaHome className="mr-2" /> Home
-            </NavLink>
-            <NavLink to="/dashboard/profile" className="btn btn-ghost justify-start">
-                <FaUser className="mr-2" /> Profile
-            </NavLink>
+            <div className='grid grid-cols-1'>
+
+                <NavLink to="/dashboard" className="btn btn-ghost justify-start">
+                    <FaHome className="mr-2" /> Home
+                </NavLink>
+                <NavLink to="/dashboard/profile" className="btn btn-ghost justify-start">
+                    <FaUser className="mr-2" /> Profile
+                </NavLink>
+            </div>
 
             {/* Donor */}
             {role === 'donor' && (
-                <>
+                <div className='grid grid-cols-1'>
                     <NavLink to="/dashboard/create-donation-request" className="btn btn-ghost justify-start">
                         <FaPlus className="mr-2" /> Create Request
                     </NavLink>
                     <NavLink to="/dashboard/my-donation-requests" className="btn btn-ghost justify-start">
                         <FaList className="mr-2" /> My Requests
                     </NavLink>
-                </>
+                </div>
             )}
 
             {/* Admin */}
             {role === 'admin' && (
-                <>
+                <div className='grid grid-cols-1'>
                     <NavLink to="/dashboard/all-users" className="btn btn-ghost justify-start">
                         <FaUsers className="mr-2" /> All Users
                     </NavLink>
@@ -54,7 +57,7 @@ const Sidebar = () => {
                     <NavLink to="/dashboard/funding" className="btn btn-ghost justify-start">
                         <FaCoins className="mr-2" /> Funding
                     </NavLink>
-                </>
+                </div>
             )}
 
             {/* Volunteer */}
