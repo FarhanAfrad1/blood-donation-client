@@ -1,6 +1,6 @@
 // src/pages/Donations/DonationRequestDetails.jsx
 import React, { useContext } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import AuthContext from "../../Auth/AuthContext";

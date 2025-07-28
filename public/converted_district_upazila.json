@@ -1,0 +1,622 @@
+{
+  "Dhaka": [
+    "Motijheel",
+    "Dhaka Sadar",
+    "Dhaka Sadr",
+    "Nilkhet",
+    "Kochukhet",
+    "Mohammadpur",
+    "Kamrangirchar",
+    "Tejgaon",
+    "Dhanmondi",
+    "Gulshan",
+    "Banani",
+    "Khilgaon",
+    "Mirpur",
+    "Shantinagar",
+    "Lalmati",
+    "Khilkhet",
+    "Uttara",
+    "Dania",
+    "Keranigonj",
+    "Nawabgonj",
+    "Joypara (Dohar)",
+    "Savar",
+    "Dhamrai",
+    "Demra",
+    "Kodomtoli"
+  ],
+  "Narayanganj": [
+    "Sadar",
+    "Bandar",
+    "Fatulla",
+    "Siddirgonj",
+    "Sonargaon",
+    "Arhaihazar",
+    "Rupgonj"
+  ],
+  "Munshiganj": [
+    "Sadar",
+    "Gazaria",
+    "Tongibari",
+    "Louhajong",
+    "Serajdi Khan",
+    "Sreenagar"
+  ],
+  "Narshingdi": [
+    "Sadar",
+    "Palash",
+    "Shibpur",
+    "Raypura",
+    "Belabo",
+    "Monohardi",
+    "Narandi"
+  ],
+  "Gazipur": [
+    "Gazipur",
+    "Monnonagar",
+    "Kaligonj",
+    "Kapasia",
+    "Sreepur",
+    "kaliakair"
+  ],
+  "Manikganj": [
+    "Sadar",
+    "Saturia",
+    "Singair",
+    "Lesragonj (Harirampur)",
+    "Ghior",
+    "Shibalaya",
+    "Daulatpur"
+  ],
+  "Tangail": [
+    "Sadar",
+    "Deldoar",
+    "Basail",
+    "Khas Kaolia",
+    "Nagarpur",
+    "Mirzapur",
+    "Shakhipur",
+    "Bhuapur",
+    "Kalihati",
+    "Ghatail",
+    "Gopalpur",
+    "Madhupur"
+  ],
+  "Kishoreganj": [
+    "Sadar",
+    "Karimgonj",
+    "Tarail",
+    "Hussainpur",
+    "Pakundi",
+    "Kathiadi",
+    "Bajitpur",
+    "Kuliarchar",
+    "Bhairab",
+    "Nikli",
+    "Mithamain",
+    "Astagram",
+    "Itna"
+  ],
+  "Rajbari": [
+    "Sadar",
+    "Goalondo",
+    "Pangsha",
+    "Baliakandi"
+  ],
+  "Faridpur": [
+    "Sadar",
+    "Char Bhadrasan",
+    "Sadarpur",
+    "Bhanga",
+    "Nagarkanda",
+    "Madhukhali",
+    "Boalmari",
+    "Alfadanga"
+  ],
+  "Madaripur": [
+    "Sadar",
+    "Rajair",
+    "Kalkini",
+    "Barahamgonj (Shibchar)"
+  ],
+  "Shariatpur": [
+    "Sadar",
+    "Jangira",
+    "Naria",
+    "Bhedergonj",
+    "Demuday",
+    "Gosairhat"
+  ],
+  "Gopalganj": [
+    "Sadar",
+    "Kotalipara",
+    "Tongipara",
+    "Kasiani",
+    "Maksudpur"
+  ],
+  "Jamalpur": [
+    "Sadar",
+    "Melandah",
+    "Islampur",
+    "Dewangonj",
+    "Madargonj",
+    "Sarishabari"
+  ],
+  "Sherpur": [
+    "sadar",
+    "Nalitabari",
+    "Jenaigati",
+    "Sreebardi",
+    "Bakshigonj",
+    "Nakla"
+  ],
+  "Mymensingh": [
+    "Sadar",
+    "Muktagacha",
+    "Fulbaria",
+    "Trishal",
+    "Gafargaon",
+    "Bhaluka",
+    "Fulpur",
+    "Haluaghat",
+    "Gouripur",
+    "Ishwargonj",
+    "Nandail"
+  ],
+  "Netrokona": [
+    "Sadar",
+    "Purbadhala",
+    "Dhobaura",
+    "Susang",
+    "Kamakanda",
+    "Barhatta",
+    "Mohangonj",
+    "Dharampasa",
+    "Madhya Nagar",
+    "Khaliajuri",
+    "Atpara",
+    "Kendua",
+    "Madan"
+  ],
+  "Sunamganj": [
+    "Sadar",
+    "Biswambarpur",
+    "Sanchana (Jamalgonj)",
+    "Tahirpur",
+    "Dirai Chandpur (Dirai)",
+    "Ghunghiargaon (Sallah)",
+    "Jaganhpur",
+    "Duara Bazar",
+    "Chatak"
+  ],
+  "Sylhet": [
+    "Sadar",
+    "Fenchugonj",
+    "Balagonj",
+    "Bishwa Nath",
+    "Companigonj Nutun Bazar (Companigonj)",
+    "Goainghat",
+    "Jaintapur",
+    "Golapgonj",
+    "Beani Bazar",
+    "Kanaighat",
+    "Jakigonj"
+  ],
+  "Moulvibazar": [
+    "Sadar",
+    "Sreemangal",
+    "Kamalgonj",
+    "Kulaura",
+    "Raj Nagar",
+    "Barlekha"
+  ],
+  "Habiganj": [
+    "Sadar",
+    "Bahubal",
+    "Chunaraghat",
+    "Madhabpur",
+    "Kalauk",
+    "Baniachong",
+    "Azmirigonj",
+    "Nabigonj"
+  ],
+  "Brahmanbaria": [
+    "Sadar",
+    "Nabinagar",
+    "Bancharampur",
+    "Sarail",
+    "Nasirnagar",
+    "Akhaura",
+    "Quasba"
+  ],
+  "Cumilla": [
+    "Sadar",
+    "Chandina",
+    "Daudkandi",
+    "Burichang",
+    "Brahmanpara",
+    "Debidwar",
+    "Muradnagar",
+    "Homna",
+    "Chaudha Gram",
+    "Barura",
+    "Laksam",
+    "Nangalkot"
+  ],
+  "Chandpur": [
+    "Sadar",
+    "Hajigonj",
+    "Shahrasti",
+    "Kachua",
+    "Matlabgonj (Matlab)",
+    "Faridgonj",
+    "Haimchar"
+  ],
+  "Laxmipur": [
+    "Sadar",
+    "Roypur",
+    "Ramgonj",
+    "Char Alexander (Rangamati)"
+  ],
+  "Noakhali": [
+    "Sadar",
+    "Begumgonj",
+    "Bashurhat (Companigonj)",
+    "Senbagh",
+    "Chatkhil",
+    "Hatya"
+  ],
+  "Feni": [
+    "Sadar",
+    "Chhagal Naiya",
+    "Dagon Bhuiyan",
+    "Sonagazi",
+    "Parshuram"
+  ],
+  "Chattogram": [
+    "Sadar",
+    "Sitakundu",
+    "Mireshwarai",
+    "Sandwip",
+    "Hathazari",
+    "Raozan",
+    "Fatikchari",
+    "Rangunia (Dhamair)",
+    "Boalkhali",
+    "Patiya",
+    "Anowara",
+    "East Zoara (Chandanaish)",
+    "Satkania",
+    "Jaldi (Bashkhali)",
+    "Lohaghora",
+    "Karnafhuli",
+    "Chandgaon"
+  ],
+  "Khagrachari": [
+    "Sadar",
+    "Panchari",
+    "Diginala",
+    "Mahal Chari",
+    "Ranghar",
+    "Matiranga",
+    "Manikchari",
+    "Lakshmi Chari"
+  ],
+  "Rangamati": [
+    "Sadar",
+    "Kalampati (Kaokhali)",
+    "Naniarchar",
+    "Kaptai",
+    "Rajasthali",
+    "Belaichari",
+    "Jarachari",
+    "Barkal",
+    "Longdu",
+    "Marishya (Bagaichari)"
+  ],
+  "Bandarban": [
+    "Sadar",
+    "Roangchari",
+    "Ruma",
+    "Thanchi",
+    "Lama",
+    "Alikadam",
+    "Naikhangchari"
+  ],
+  "Cox's bazar": [
+    "Sadar",
+    "Ghorakghat (Moheshkhali)",
+    "Kutubdia",
+    "Ramu",
+    "Chiringa Community Centre (Chakaria)",
+    "Ukhiya",
+    "Teknaf"
+  ],
+  "Panchagarh": [
+    "Sadar",
+    "Boda",
+    "Debigonj",
+    "Tetulia",
+    "Chotodab (Atwar)"
+  ],
+  "Thakurgaon": [
+    "Sadar",
+    "Pirgonj",
+    "Rani Shakail",
+    "Jibanpur",
+    "Baliadangi"
+  ],
+  "Dinajpur": [
+    "Sadar",
+    "Biral",
+    "Setabgonj",
+    "Birgonj",
+    "Maharajgonj (Kaharul)",
+    "Khansama",
+    "Chirir Bandar",
+    "Parbatipur",
+    "Fulbari",
+    "Birampur",
+    "Banla Hili (Hakimpur)",
+    "Nababgonj",
+    "Osmanpur (Ghoraghat)"
+  ],
+  "Nilphamari": [
+    "Sadar",
+    "Sayedpur",
+    "Kishoregonj",
+    "Jaldhaka",
+    "Domar",
+    "Dimla"
+  ],
+  "Rangpur": [
+    "Sadar",
+    "Ganga Chara",
+    "Taragonj",
+    "Badargonj",
+    "Kaonia",
+    "Pirgarcha",
+    "Mithapukur",
+    "Pirgonj"
+  ],
+  "Lalmonirhat": [
+    "Sadar",
+    "Aditmari",
+    "Tushbhanader",
+    "Hatibanda",
+    "Patgram"
+  ],
+  "Kurigram": [
+    "Sadar",
+    "Rajarhat",
+    "Ulipur",
+    "Chilmari",
+    "Roumari",
+    "Rajibpur",
+    "Nageswari",
+    "Bhurungamari",
+    "Fulbari"
+  ],
+  "Gaibandha": [
+    "Sadar",
+    "Sadullahpur",
+    "Sundargonj",
+    "Palashbari",
+    "Gobindagonj",
+    "Bonarpara (Saghate)",
+    "Fulchari"
+  ],
+  "Bogura": [
+    "Sadar",
+    "Shibgonj",
+    "Gabtoli",
+    "Sonatola",
+    "Saria Kandi",
+    "Sherpur",
+    "Dunat",
+    "Nandigram",
+    "Kahalu",
+    "Dupchachia",
+    "Adam Dighi"
+  ],
+  "Joypurhat": [
+    "Sadar",
+    "Panchbibi",
+    "Khetal",
+    "Kalai",
+    "Akkelpur"
+  ],
+  "Rajshahi": [
+    "Akkelpur",
+    "Ghoramara",
+    "Sadar",
+    "Lalitgonj",
+    "Khodemohanpur(Mohanpur)",
+    "Tanore",
+    "Durgapur",
+    "Bhabanigonj (Bagmara)",
+    "Puthia",
+    "Carghat",
+    "Baga",
+    "Godagari"
+  ],
+  "Chapai Nawabganj": [
+    "Sadar",
+    "Nachul",
+    "Rohanpur (Gomostapur)",
+    "Bholahat",
+    "Shibgonj"
+  ],
+  "Natore": [
+    "Sadar",
+    "Lakkanhati (Bagatipara)",
+    "Gopalpur (Lalpur)",
+    "Harua (Baraigram)",
+    "Hatgurudaspur (Gurudaspur)",
+    "Singrha"
+  ],
+  "Naogaon": [
+    "Sadar",
+    "Prasadpur (Manda)",
+    "Niamatpur",
+    "Mahadebpur",
+    "Patmitala",
+    "Nitpur (Pursa)",
+    "Sapahar",
+    "Badalgachi",
+    "Dhamuirhat",
+    "Raninagar",
+    "Ahsangonj (Atral)"
+  ],
+  "Pabna": [
+    "Sadar",
+    "Debattar (Afgaria)",
+    "Iswardi",
+    "Chat Mohar",
+    "Bhangora",
+    "Ban Wari Nagar (Farifpur)",
+    "Sujanagar",
+    "Santhia",
+    "Bera"
+  ],
+  "Sirajganj": [
+    "Sadar",
+    "Kazipur",
+    "Dhangarha (Roygonj)",
+    "Baidya Jamtoil (Kamarkhand)",
+    "Belkuchi",
+    "Ullahpara",
+    "Shahjadpur",
+    "Tarash"
+  ],
+  "Kushtia": [
+    "Sadar",
+    "Kumarkhali",
+    "Janipur (Khoksa)",
+    "Mirpur",
+    "Bheramara",
+    "Refayetpur (Daulatpur)"
+  ],
+  "Meherpur": [
+    "Sadar",
+    "Gangni"
+  ],
+  "Chuadanga": [
+    "Sadar",
+    "Alamdanga",
+    "Damurhuda",
+    "Daulagonj (Jibannagar)"
+  ],
+  "Jhenaidah": [
+    "Sadar",
+    "Harina Kunda",
+    "Shailakupa",
+    "Court Chandpur",
+    "Maheshpur",
+    "Naldanga (Kaligonj)"
+  ],
+  "Jashore": [
+    "Sadar",
+    "Chawgacha",
+    "Jhekargacha",
+    "Sarsha",
+    "Monirampur",
+    "Keshabpur",
+    "Noapara (Avay Nagar)",
+    "Bagarpara"
+  ],
+  "Narail": [
+    "Sadar",
+    "Lakshmipasa (Lohagara)",
+    "Kalia"
+  ],
+  "Magura": [
+    "Sadar",
+    "Sreepur",
+    "Arpara (Salikha)",
+    "Mohammadpur"
+  ],
+  "Khulna": [
+    "Sadar",
+    "Fultala",
+    "Digalia",
+    "Terakhada",
+    "Alaipur (Rupsha)",
+    "Sajiara (Dumuria)",
+    "Batiaghat",
+    "Chalna Bazar (Dakup)",
+    "Palkgacha",
+    "Madinabad (Koyra)"
+  ],
+  "Bagerhat": [
+    "Sadar",
+    "Kachua",
+    "Morelgonj",
+    "Rayenda (Sharankhola)",
+    "Rampal",
+    "Chalna Anchorange",
+    "Chitalmari",
+    "Fakirhat",
+    "Mollarhat"
+  ],
+  "Satkhira": [
+    "Sadar",
+    "Kolaroa",
+    "Tala",
+    "Debhata",
+    "Kaligonj",
+    "Nakipur (Shyamnagar)",
+    "Ashashuni"
+  ],
+  "Barishal": [
+    "Sadar",
+    "Babugonj",
+    "Uzirpur",
+    "Gour Nadi",
+    "Agailjara",
+    "Muladi",
+    "Barjalia (Hijla)",
+    "Mehendigonj",
+    "Sahebgonj (Bakhergonj)"
+  ],
+  "Bhola": [
+    "Sadar",
+    "Daulatkhan",
+    "Burhanuddin",
+    "Lalmohan",
+    "Charfessan",
+    "Hat Shasigonj (Tazimuddin)",
+    "Hazirhat (Monpura)"
+  ],
+  "Jhalokathi": [
+    "Sadar",
+    "Rajapur",
+    "Nalchiti",
+    "Kathalia"
+  ],
+  "Pirojpur": [
+    "Sadar",
+    "Kaukhali",
+    "Swarupkati",
+    "Banaripara",
+    "Nazirpur",
+    "Bhanderia",
+    "Mathbaria"
+  ],
+  "Patuakhali": [
+    "Sadar",
+    "Subidhakhali (Mirzagonj)",
+    "Baufal",
+    "Dasmina",
+    "Golachipa",
+    "Khepupara"
+  ],
+  "Barguna": [
+    "Sadar",
+    "Amtali",
+    "Patharghata",
+    "Bamna",
+    "Betagi"
+  ]
+}

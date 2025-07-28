@@ -2,7 +2,7 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
-import useAxiosSecure from "../../Hooks/AxiosSecure";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const Funding = () => {
     const axiosSecure = useAxiosSecure();

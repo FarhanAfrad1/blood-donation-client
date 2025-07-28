@@ -6,27 +6,38 @@ import { auth } from "../Firebase/firebase.config";
 
 const useAxiosSecure = () => {
     const { user } = useContext(AuthContext);
-    const [instance, setInstance] = useState(null);
+    // const [instance, setInstance] = useState(null);
 
-    useEffect(() => {
-        const createInstance = async () => {
-            if (user) {
-                const token = await getIdToken(auth.currentUser, true); // get fresh token
+    // useEffect(() => {
+    // const createInstance = async () => {
+    //     if (user) {
 
-                const secureAxios = axios.create({
-                    baseURL: "http://localhost:3000",
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
+    //         try {
+    //             const token = await getIdToken(auth.currentUser, true); // 🔒 get fresh token
 
-                setInstance(secureAxios);
-            }
-        };
 
-        createInstance();
-    }, [user]);
+    //             const secureAxios = axios.create({
+    //                 baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
+    //                 headers: {
+    //                     authorization: `Bearer ${token}`,
+    //                 },
+    //             });
+    //             setInstance(secureAxios);
+    //         } catch (error) {
+    //             console.error("Error generating token:", error);
+    //         }
+    //     }
+    // };
 
+    // createInstance();
+    // }, [user]);
+    const instance = axios.create({
+        baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
+        headers: {
+            authorization: `Bearer ${user.accessToken}`,
+        },
+    });
+    console.log(instance)
     return instance;
 };
 

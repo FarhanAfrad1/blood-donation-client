@@ -1,15 +1,16 @@
 // src/Components/Shared/Sidebar.jsx
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { FaHome, FaUser, FaPlus, FaList, FaUsers, FaFileAlt, FaCoins } from 'react-icons/fa';
 import useUserRole from '../../Hooks/useUserRole'; // <-- This uses TanStack + AxiosSecure
 
 const Sidebar = () => {
-    const { role, isLoading } = useUserRole();
+    const { role } = useUserRole();
 
-    if (isLoading) {
-        return <div className="p-6">Loading...</div>;
-    }
+
+    // if (isLoading) {
+    //     return <div className="p-6">Loading...</div>;
+    // }
 
     return (
         <div className="w-72 min-h-screen bg-base-200 p-6 space-y-4 shadow-lg">

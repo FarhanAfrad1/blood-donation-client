@@ -1,6 +1,6 @@
 // src/Components/Shared/Footer.jsx
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const Footer = () => (
     <footer className="footer p-10 bg-neutral text-neutral-content">

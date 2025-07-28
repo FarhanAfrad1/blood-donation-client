@@ -1,20 +1,13 @@
-// src/pages/Signup/Signup.jsx
-import React, { useContext, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import React, { useContext, useEffect, useState } from "react";
+import { useNavigate, Link } from "react-router";
 import AuthContext from "../../Auth/AuthContext";
-import useAxiosPublic from "../../Hooks/useAxiosPublic";
 import Swal from "sweetalert2";
+import useAxiosPublic from "../../Hooks/UseAxiosPublic";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-const districts = ["Dhaka", "Chattogram", "Rajshahi"];
-const upazilas = {
-    Dhaka: ["Dhanmondi", "Gulshan", "Mirpur"],
-    Chattogram: ["Pahartali", "Kotwali", "Double Mooring"],
-    Rajshahi: ["Bagmara", "Paba", "Tanore"],
-};
 
 const Signup = () => {
-    const { userRegistration, registrationWithGoogleMama } = useContext(AuthContext);
+    const { userRegistration } = useContext(AuthContext);
     const axiosPublic = useAxiosPublic();
     const navigate = useNavigate();
 
@@ -28,11 +21,31 @@ const Signup = () => {
         district: "",
         upazila: "",
     });
+
     const [uploading, setUploading] = useState(false);
+    const [locationData, setLocationData] = useState({});
+    const [districts, setDistricts] = useState([]);
+    const [upazilas, setUpazilas] = useState([]);
+
+    useEffect(() => {
+        fetch("/converted_district_upazila.json")
+            .then(res => res.json())
+            .then(data => {
+                setLocationData(data);
+                setDistricts(Object.keys(data));
+            });
+    }, []);
+
+    useEffect(() => {
+        if (form.district) {
+            setUpazilas(locationData[form.district] || []);
+            setForm(prev => ({ ...prev, upazila: "" }));
+        }
+    }, [form.district, locationData]);
 
     const handleChange = e => {
         const { name, value } = e.target;
-        setForm(f => ({ ...f, [name]: value }));
+        setForm(prev => ({ ...prev, [name]: value }));
     };
 
     const handleImageUpload = async e => {
@@ -48,7 +61,7 @@ const Signup = () => {
             );
             const result = await res.json();
             if (result.success) {
-                setForm(f => ({ ...f, avatar: result.data.url }));
+                setForm(prev => ({ ...prev, avatar: result.data.url }));
                 Swal.fire("Uploaded!", "Avatar uploaded successfully.", "success");
             }
         } catch {
@@ -72,14 +85,7 @@ const Signup = () => {
         } = form;
 
         if (
-            !name ||
-            !email ||
-            !password ||
-            !confirmPassword ||
-            !avatar ||
-            !bloodGroup ||
-            !district ||
-            !upazila
+            !name || !email || !password || !confirmPassword || !bloodGroup || !district || !upazila
         ) {
             return Swal.fire("Missing Fields", "Please fill in all fields.", "error");
         }
@@ -88,10 +94,7 @@ const Signup = () => {
         }
 
         try {
-            // Firebase signup
             await userRegistration(email, password);
-
-            // Save user to backend
             const userData = {
                 name,
                 email,
@@ -101,7 +104,7 @@ const Signup = () => {
                 upazila,
             };
             const res = await axiosPublic.post("/api/register", userData);
-            if (res.data.insertedId) {
+            if (res.data.insertedId || res.data.acknowledged) {
                 Swal.fire("Success", "Account created! Please log in.", "success");
                 navigate("/login");
             }
@@ -115,145 +118,34 @@ const Signup = () => {
             <div className="w-full max-w-lg bg-base-100 p-8 rounded shadow">
                 <h2 className="text-2xl font-bold mb-6 text-center">Sign Up</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                        <label className="label">Full Name</label>
-                        <input
-                            type="text"
-                            name="name"
-                            value={form.name}
-                            onChange={handleChange}
-                            required
-                            className="input input-bordered w-full"
-                        />
-                    </div>
-                    <div>
-                        <label className="label">Email</label>
-                        <input
-                            type="email"
-                            name="email"
-                            value={form.email}
-                            onChange={handleChange}
-                            required
-                            className="input input-bordered w-full"
-                        />
-                    </div>
-                    <div>
-                        <label className="label">Password</label>
-                        <input
-                            type="password"
-                            name="password"
-                            value={form.password}
-                            onChange={handleChange}
-                            required
-                            className="input input-bordered w-full"
-                        />
-                    </div>
-                    <div>
-                        <label className="label">Confirm Password</label>
-                        <input
-                            type="password"
-                            name="confirmPassword"
-                            value={form.confirmPassword}
-                            onChange={handleChange}
-                            required
-                            className="input input-bordered w-full"
-                        />
-                    </div>
-                    <div>
-                        <label className="label">Avatar</label>
-                        <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleImageUpload}
-                            className="file-input file-input-bordered w-full"
-                        />
-                        {uploading && <p className="text-sm text-gray-500 mt-1">Uploading...</p>}
-                        {form.avatar && (
-                            <img
-                                src={form.avatar}
-                                alt="avatar preview"
-                                className="mt-2 w-20 h-20 rounded-full object-cover"
-                            />
-                        )}
-                    </div>
-                    <div>
-                        <label className="label">Blood Group</label>
-                        <select
-                            name="bloodGroup"
-                            value={form.bloodGroup}
-                            onChange={handleChange}
-                            className="select select-bordered w-full"
-                            required
-                        >
-                            <option value="" disabled>
-                                Select a group
-                            </option>
-                            {bloodGroups.map(bg => (
-                                <option key={bg} value={bg}>
-                                    {bg}
-                                </option>
-                            ))}
+                    <input type="text" name="name" placeholder="Full Name" value={form.name} onChange={handleChange} className="input input-bordered w-full" required />
+                    <input type="email" name="email" placeholder="Email" value={form.email} onChange={handleChange} className="input input-bordered w-full" required />
+                    <input type="password" name="password" placeholder="Password" value={form.password} onChange={handleChange} className="input input-bordered w-full" required />
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password" value={form.confirmPassword} onChange={handleChange} className="input input-bordered w-full" required />
+                    <input type="file" accept="image/*" onChange={handleImageUpload} className="file-input file-input-bordered w-full" />
+                    {uploading && <p className="text-sm text-gray-500">Uploading...</p>}
+                    {form.avatar && <img src={form.avatar} alt="avatar" className="w-20 h-20 rounded-full object-cover mt-2" />}
+
+                    <select name="bloodGroup" value={form.bloodGroup} onChange={handleChange} className="select select-bordered w-full" required>
+                        <option value="" disabled>Select Blood Group</option>
+                        {bloodGroups.map(bg => <option key={bg} value={bg}>{bg}</option>)}
+                    </select>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <select name="district" value={form.district} onChange={handleChange} className="select select-bordered w-full" required>
+                            <option value="" disabled>Select District</option>
+                            {districts.map(d => <option key={d} value={d}>{d}</option>)}
+                        </select>
+
+                        <select name="upazila" value={form.upazila} onChange={handleChange} className="select select-bordered w-full" required disabled={!form.district}>
+                            <option value="" disabled>{form.district ? "Select Upazila" : "Choose District First"}</option>
+                            {upazilas.map(u => <option key={u} value={u}>{u}</option>)}
                         </select>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="label">District</label>
-                            <select
-                                name="district"
-                                value={form.district}
-                                onChange={handleChange}
-                                className="select select-bordered w-full"
-                                required
-                            >
-                                <option value="" disabled>
-                                    Select district
-                                </option>
-                                {districts.map(d => (
-                                    <option key={d} value={d}>
-                                        {d}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                        <div>
-                            <label className="label">Upazila</label>
-                            <select
-                                name="upazila"
-                                value={form.upazila}
-                                onChange={handleChange}
-                                className="select select-bordered w-full"
-                                required
-                            >
-                                <option value="" disabled>
-                                    Select upazila
-                                </option>
-                                {(upazilas[form.district] || []).map(u => (
-                                    <option key={u} value={u}>
-                                        {u}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" className="btn btn-primary w-full">
-                        Sign Up
-                    </button>
+
+                    <button type="submit" className="btn btn-primary w-full">Sign Up</button>
                 </form>
-                <div className="divider">OR</div>
-                <button
-                    onClick={async () => {
-                        try {
-                            await registrationWithGoogleMama();
-                            Swal.fire("Welcome!", "Logged in with Google.", "success");
-                            navigate("/dashboard");
-                        } catch (err) {
-                            Swal.fire("Google Signup Failed", err.message, "error");
-                        }
-                    }}
-                    className="btn btn-outline w-full"
-                >
-                    Continue with Google
-                </button>
+
                 <p className="text-center mt-4">
                     Already have an account?{" "}
                     <Link to="/login" className="text-primary font-semibold">

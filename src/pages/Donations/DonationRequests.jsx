@@ -2,7 +2,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import useAxiosPublic from '../../Hooks/useAxiosPublic';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const DonationRequests = () => {
     const axiosPublic = useAxiosPublic();
@@ -11,7 +11,7 @@ const DonationRequests = () => {
     const { data: requests = [], isLoading, error } = useQuery({
         queryKey: ['public-donations'],
         queryFn: async () => {
-            const res = await axiosPublic.get('/donation-requests/public');
+            const res = await axiosPublic.get('/api/all-donations');
             return res.data;
         }
     });

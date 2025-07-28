@@ -1,11 +1,11 @@
 // src/pages/Login/Login.jsx
 import React, { useContext, useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router";
 import AuthContext from "../../Auth/AuthContext";
 import Swal from "sweetalert2";
 
 const Login = () => {
-    const { userLogin, registrationWithGoogleMama } = useContext(AuthContext);
+    const { userLogin } = useContext(AuthContext);
     const [form, setForm] = useState({ email: "", password: "" });
     const navigate = useNavigate();
     const location = useLocation();
@@ -27,15 +27,6 @@ const Login = () => {
         }
     };
 
-    const handleGoogle = async () => {
-        try {
-            await registrationWithGoogleMama();
-            Swal.fire("Welcome!", "Logged in with Google.", "success");
-            navigate(from, { replace: true });
-        } catch (err) {
-            Swal.fire("Google Login Failed", err.message, "error");
-        }
-    };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-base-200">
@@ -68,13 +59,6 @@ const Login = () => {
                         Log In
                     </button>
                 </form>
-                <div className="divider">OR</div>
-                <button
-                    onClick={handleGoogle}
-                    className="btn btn-outline w-full mb-4"
-                >
-                    Continue with Google
-                </button>
                 <p className="text-center">
                     Don’t have an account?{" "}
                     <Link to="/signup" className="text-primary font-semibold">

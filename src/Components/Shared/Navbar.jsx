@@ -1,8 +1,8 @@
 // src/Components/Shared/Navbar.jsx
 import React, { useContext } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router';
 import AuthContext from '../../Auth/AuthContext';
-import { Avatar, Dropdown } from 'daisyui';
+// import { Avatar, Dropdown } from 'daisyui';
 
 const Navbar = () => {
     const { user, userLogout } = useContext(AuthContext);

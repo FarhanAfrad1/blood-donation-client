@@ -1,6 +1,6 @@
 // src/Layout/DashboardLayout.jsx
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import Sidebar from '../Components/Shared/Sidebar';
 
 const DashboardLayout = () => {
