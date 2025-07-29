@@ -44,11 +44,11 @@ const ContentManagement = () => {
         try {
             let res;
             if (action === 'publish')
-                res = await axiosSecure.patch(`/blogs/${id}/publish`);
+                res = await axiosSecure.patch(`/api/blogs/${id}/publish`);
             else if (action === 'unpublish')
-                res = await axiosSecure.patch(`/blogs/${id}/unpublish`);
+                res = await axiosSecure.patch(`/api/blogs/${id}/unpublish`);
             else
-                res = await axiosSecure.delete(`/blogs/${id}`);
+                res = await axiosSecure.delete(`/api/blogs/${id}`);
 
             if (res.data.modifiedCount || res.data.deletedCount) {
                 Swal.fire('Success', successMsgs[action], 'success');

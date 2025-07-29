@@ -1,62 +1,60 @@
-[![Live Site]](https://product-recommendation-b8596.web.app/)
+# 🩸 Blood Donation Platform
 
-# 🛒 Product Recommendation System
+A full-featured MERN stack-based blood donation management system enabling donors, volunteers, and administrators to manage blood donation requests, blogs, user roles, and funding for emergencies and awareness.
 
-A full-stack web application that allows users to **post product-related queries**, **receive recommendations**, and interact with the community.  
-This project is built with **React (Vite)**, **Firebase Authentication**, **MongoDB**, **Express (Node.js)**, and **JWT** for secure backend operations.
+🔗 **Live Site URL**: [https://blood-donaiton.web.app/](https://blood-donaiton.web.app/)
 
----
-
-## ✨ Features
-
-- **User Authentication:**  
-  - Firebase-based login & registration (Google / Email-Password).
-  - JWT token-based backend route protection.
-  
-- **Query Management:**  
-  - Users can create, update, and delete product queries.
-  - Queries are displayed with sorting and filtering options.
-
-- **Recommendations:**  
-  - Add recommendations to a specific query.
-  - Automatic increment/decrement of `recommendationCount`.
-
-- **Search & Filter:**  
-  - Search queries by product name.
-  - Sort queries in **descending order** by `createdAt`.
-
-- **Responsive UI:**  
-  - Fully responsive and mobile-friendly design.
-  - Custom UI built with **Tailwind CSS + DaisyUI**.
-
-- **Dynamic Sections:**  
-  - **My Queries** – Manage your own queries.
-  - **My Recommendations** – Manage your submitted recommendations.
-  - **Stats Section** – Displays platform insights (queries, recommendations, active users).
-  - **FAQ Section** – Answers common user questions.
+🧑‍💼 **Admin Login Credentials**  
+- **Username/Email**: farhan@gmail.com  
+- **Password**: localhost
 
 ---
 
-## 🛠️ Tech Stack
+## 🌟 Key Features
 
-**Frontend:**
-- React (Vite)
-- React Router DOM
+✅ **User Role-Based Dashboard**  
+Supports three roles: Donor, Volunteer, and Admin with dedicated dashboard functionalities.
+
+✅ **Authentication System**  
+Secure login, registration, and protected routes using Firebase Authentication.
+
+✅ **Blood Donation Request System**  
+Donors can create and manage their own donation requests, while volunteers and admins can manage all.
+
+✅ **Stripe Payment Integration**  
+Users can securely donate funds using Stripe payment gateway.
+
+✅ **Blog Management Panel**  
+Volunteers and admins can create, publish, unpublish, and delete informative blog posts.
+
+✅ **Profile Management**  
+Users can view and update their personal profile, including blood group, phone, and location.
+
+✅ **Admin Dashboard Stats**  
+Admins can see real-time statistics of users, donation requests, and total funds.
+
+✅ **Funding Page with History**  
+View all funding transactions in a tabular format with donor name, date, and amount.
+
+✅ **Recent Donations Display**  
+Donors can quickly view their latest 3 blood donation requests on their dashboard.
+
+✅ **Responsive and Modern UI**  
+Built with Tailwind CSS and DaisyUI for a clean and responsive interface across all devices.
+
+---
+
+## 🛠️ Technologies Used
+
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- Firebase Auth
+- Stripe API
 - Tailwind CSS + DaisyUI
-- React CountUp
-- React Icons
-- Axios & Fetch API
-
-**Backend:**
-- Node.js + Express
-- MongoDB (CRUD operations)
-- JWT Authentication
-- Firebase Admin SDK for token verification
-
-**Other Tools:**
-- SweetAlert2 for alerts
-- Date-fns for date formatting
-- Firebase Hosting (optional)
+- React Query
 
 ---
 
+💬 For any queries or contributions, feel free to reach out via the contact form or open a GitHub issue.

@@ -12,7 +12,7 @@ const BlogDetails = () => {
         queryKey: ["blog", id],
         enabled: !!id,
         queryFn: async () => {
-            const res = await axiosPublic.get(`/blogs/${id}`);
+            const res = await axiosPublic.get(`/api/blogs/${id}`);
             return res.data;
         },
     });
