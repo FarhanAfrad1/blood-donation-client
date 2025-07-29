@@ -3,6 +3,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import { useNavigate } from "react-router";
 
 const Funding = () => {
     const axiosSecure = useAxiosSecure();
@@ -12,12 +13,14 @@ const Funding = () => {
         queryKey: ["funds"],
         enabled: !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get("/funds");
+            const res = await axiosSecure.get("/api/funds");
             return res.data;
         },
     });
 
     // Prompt for donation amount and post to backend
+    const navigate = useNavigate();
+
     const handleGiveFund = async () => {
         const { value: amount } = await Swal.fire({
             title: "Enter fund amount",
@@ -30,18 +33,11 @@ const Funding = () => {
         });
 
         if (amount) {
-            try {
-                const res = await axiosSecure.post("/funds", { amount: parseFloat(amount) });
-                if (res.data.insertedId) {
-                    Swal.fire("Thank you!", "Your fund has been recorded.", "success");
-                    refetch();
-                }
-            } catch (err) {
-                console.log(err)
-                Swal.fire("Error", "Payment failed. Please try again.", "error");
-            }
+            // Navigate to stripe payment page
+            navigate(`/dashboard/funding/payment/${amount}`);
         }
     };
+    ;
 
     return (
         <div className="max-w-6xl mx-auto px-4 py-8">

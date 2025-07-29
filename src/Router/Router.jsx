@@ -32,6 +32,7 @@ import ContentManagement from '../pages/Dashboard/Admin/ContentManagement';
 import AddBlog from '../pages/Dashboard/Admin/AddBlog';
 import Funding from '../pages/Dashboard/Funding';
 import EditDonationRequest from '../pages/Dashboard/EditDonationRequest';
+import FundCheckoutWrapper from '../pages/Funding/FundCheckoutWrapper';
 
 const Router = createBrowserRouter([
     {
@@ -93,7 +94,11 @@ const Router = createBrowserRouter([
             { path: 'content-management/add-blog', element: <AddBlog /> },
 
             // All roles (Funding Page)
-            { path: 'funding', element: <Funding /> }
+            { path: 'funding', element: <Funding /> },
+            {
+                path: '/dashboard/funding/payment/:amount',
+                element: <FundCheckoutWrapper />,
+            }
         ]
     },
     { path: 'edit-donation-request/:id', element: <EditDonationRequest /> },

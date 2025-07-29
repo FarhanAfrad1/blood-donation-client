@@ -81,9 +81,6 @@ const Sidebar = () => {
                     <NavLink to="/dashboard/content-management/add-blog" className="btn btn-ghost justify-start">
                         <FaPlus className="mr-2" /> Add Blog
                     </NavLink>
-                    <NavLink to="/dashboard/funding" className="btn btn-ghost justify-start">
-                        <FaCoins className="mr-2" /> Funding
-                    </NavLink>
                 </div>
             )}
 
@@ -98,6 +95,9 @@ const Sidebar = () => {
                     </NavLink>
                 </>
             )}
+            <NavLink to="/dashboard/funding" className="btn btn-ghost justify-start">
+                <FaCoins className="mr-2" /> Funding
+            </NavLink>
             {/* Logout Button */}
             <div className="pt-6 border-t border-base-300">
                 <button

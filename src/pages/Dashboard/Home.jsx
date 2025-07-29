@@ -1,10 +1,9 @@
 // src/pages/Dashboard/Home.jsx
-import React from 'react';
+import React, { useContext } from 'react';
 import useUserRole from '../../Hooks/useUserRole';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useQuery } from '@tanstack/react-query';
 import { FaUsers, FaCoins, FaTint } from 'react-icons/fa';
-import { useContext } from 'react';
 import AuthContext from '../../Auth/AuthContext';
 
 const DashboardHome = () => {
@@ -14,10 +13,19 @@ const DashboardHome = () => {
 
     const { data: stats = {}, isLoading: statsLoading } = useQuery({
         queryKey: ['admin-stats'],
-        enabled: role === 'admin' && !!axiosSecure,
+        enabled: role === 'admin',
         queryFn: async () => {
             const res = await axiosSecure.get('/api/admin-dashboard-stats');
             return res.data;
+        }
+    });
+
+    const { data: recentDonations = [] } = useQuery({
+        queryKey: ['my-donations'],
+        enabled: role === 'donor',
+        queryFn: async () => {
+            const res = await axiosSecure.get('/api/donations');
+            return res.data.slice(-3).reverse(); // Get 3 most recent
         }
     });
 
@@ -52,11 +60,41 @@ const DashboardHome = () => {
                 </div>
             )}
 
-            {/* Donor Welcome */}
+            {/* Donor Section */}
             {role === 'donor' && (
-                <p className="mt-4 text-lg text-gray-700">
-                    You can create blood requests and see your latest donation activity here.
-                </p>
+                <div className="mt-6">
+                    <p className="text-lg text-gray-700 mb-4">
+                        You can create blood requests and see your latest donation activity here.
+                    </p>
+
+                    {recentDonations.length > 0 && (
+                        <div>
+                            <h3 className="text-xl font-bold mb-2">Your Recent Donation Requests</h3>
+                            <div className="overflow-x-auto">
+                                <table className="table table-zebra w-full">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Patient Name</th>
+                                            <th>Hospital</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {recentDonations.map((donation, index) => (
+                                            <tr key={index}>
+                                                <td>{new Date(donation.requestDate).toLocaleDateString()}</td>
+                                                <td>{donation.patientName}</td>
+                                                <td>{donation.hospitalName}</td>
+                                                <td className="capitalize">{donation.status}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    )}
+                </div>
             )}
 
             {/* Volunteer Welcome */}
