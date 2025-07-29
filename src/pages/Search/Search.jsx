@@ -8,6 +8,7 @@ const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const Search = () => {
     const axiosPublic = useAxiosPublic();
     const [locationData, setLocationData] = useState({});
+    const [donor, setDonor] = useState([])
     const [filters, setFilters] = useState({
         bloodGroup: "",
         district: "",
@@ -32,12 +33,12 @@ const Search = () => {
         if (!bloodGroup || !district || !upazila) {
             return Swal.fire('Missing Fields', 'Please select all filters.', 'error');
         }
-
+        console.log(filters)
         // Fetch donors with selected filters
-        axiosPublic.get('/search', { params: filters })
+        axiosPublic.get('/api/search', { params: filters })
             .then(res => {
                 console.log("Search results:", res.data);
-                // optionally store in state or show results below
+                setDonor(res.data)
             })
             .catch(err => {
                 console.log(err)
@@ -92,6 +93,42 @@ const Search = () => {
 
                 <button type="submit" className="btn btn-primary md:col-span-3">Search</button>
             </form>
+            {
+                donor.length > 0 && (
+                    <div className="overflow-x-auto">
+                        <table className="table w-full border border-gray-300">
+                            <thead className="bg-gray-100">
+                                <tr>
+                                    <th className="py-2 px-4 border">Name</th>
+                                    <th className="py-2 px-4 border">Status</th>
+                                    <th className="py-2 px-4 border">Blood Group</th>
+                                    <th className="py-2 px-4 border">District</th>
+                                    <th className="py-2 px-4 border">Contact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {donor && donor.length > 0 ? (
+                                    donor.map((d, i) => (
+                                        <tr key={i} className="hover:bg-gray-50">
+                                            <td className="py-2 px-4 border">{d.name}</td>
+                                            <td className="py-2 px-4 border">{d.status || 'Available'}</td>
+                                            <td className="py-2 px-4 border">{d.bloodGroup}</td>
+                                            <td className="py-2 px-4 border">{d.district}</td>
+                                            <td className="py-2 px-4 border">{d.email}</td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="4" className="text-center py-4 text-gray-500">
+                                            No donors found.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )
+            }
         </div>
     );
 };
