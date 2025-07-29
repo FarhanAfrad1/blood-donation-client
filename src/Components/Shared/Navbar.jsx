@@ -18,9 +18,9 @@ const Navbar = () => {
     return (
         <div className="navbar bg-base-100 shadow-md">
             <div className="container mx-auto flex justify-between">
-                <Link to="/" className="text-xl font-bold text-primary">BloodCare</Link>
+                <Link to="/" className="text-xl font-bold text-primary hidden md:flex">BloodCare</Link>
 
-                <ul className="menu menu-horizontal px-1 hidden md:flex items-center gap-4">
+                <ul className="menu menu-horizontal px-1 items-center gap-4">
                     {menuItems}
                 </ul>
 
