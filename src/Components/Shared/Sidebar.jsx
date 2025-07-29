@@ -1,13 +1,39 @@
 // src/Components/Shared/Sidebar.jsx
-import React from 'react';
-import { NavLink } from 'react-router';
-import { FaHome, FaUser, FaPlus, FaList, FaUsers, FaFileAlt, FaCoins } from 'react-icons/fa';
+import React, { useContext } from 'react';
+import { NavLink, useNavigate } from 'react-router';
+import { FaHome, FaUser, FaPlus, FaList, FaUsers, FaFileAlt, FaCoins, FaSignOutAlt } from 'react-icons/fa';
 import useUserRole from '../../Hooks/useUserRole'; // <-- This uses TanStack + AxiosSecure
+import AuthContext from '../../Auth/AuthContext';
+import Swal from 'sweetalert2';
 
 const Sidebar = () => {
     const { role } = useUserRole();
+    const { userLogout } = useContext(AuthContext);
+    const navigate = useNavigate();
 
+    const handleLogout = () => {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You want to logout?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, logout'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                userLogout()
+                    .then(() => {
+                        Swal.fire('Logged out!', 'You have been logged out.', 'success');
+                        navigate('/');
+                    })
+                    .catch((err) => {
+                        Swal.fire('Error', err.message, 'error');
+                    });
+            }
+        });
 
+    }
     // if (isLoading) {
     //     return <div className="p-6">Loading...</div>;
     // }
@@ -71,6 +97,15 @@ const Sidebar = () => {
                     </NavLink>
                 </>
             )}
+            {/* Logout Button */}
+            <div className="pt-6 border-t border-base-300">
+                <button
+                    onClick={handleLogout}
+                    className="btn btn-outline btn-error w-full justify-start"
+                >
+                    <FaSignOutAlt className="mr-2" /> Logout
+                </button>
+            </div>
         </div>
     );
 };

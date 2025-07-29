@@ -34,7 +34,7 @@ const MyDonationRequests = () => {
 
         if (result.isConfirmed) {
             try {
-                const res = await axiosSecure.delete(`/donation-requests/${id}`);
+                const res = await axiosSecure.delete(`/api/donations/${id}`);
                 if (res.data.deletedCount > 0) {
                     refetch();
                     Swal.fire("Deleted!", "Your donation request has been removed.", "success");
@@ -85,7 +85,7 @@ const MyDonationRequests = () => {
                                     <td className="flex gap-2">
                                         {req.status === "pending" && (
                                             <>
-                                                <Link to={`/dashboard/edit-request/${req._id}`} className="btn btn-sm btn-warning">
+                                                <Link to={`/edit-donation-request/${req._id}`} className="btn btn-sm btn-warning">
                                                     Edit
                                                 </Link>
                                                 <button

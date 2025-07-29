@@ -20,7 +20,7 @@ const EditDonationRequest = () => {
         queryKey: ["donation-request", id],
         enabled: !!id,
         queryFn: async () => {
-            const res = await axiosSecure.get(`/donation-requests/${id}`);
+            const res = await axiosSecure.get(`/api/donations/${id}`);
             return res.data;
         },
     });
@@ -48,7 +48,7 @@ const EditDonationRequest = () => {
         }
 
         try {
-            const res = await axiosSecure.put(`/donation-requests/${id}`, formState);
+            const res = await axiosSecure.put(`/api/donations/${id}`, formState);
             if (res.data.modifiedCount > 0) {
                 Swal.fire("Updated!", "Your request has been updated.", "success");
                 navigate("/dashboard/my-donation-requests");

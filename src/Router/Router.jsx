@@ -31,6 +31,7 @@ import AllDonations from '../pages/Dashboard/Admin/AllDonations';
 import ContentManagement from '../pages/Dashboard/Admin/ContentManagement';
 import AddBlog from '../pages/Dashboard/Admin/AddBlog';
 import Funding from '../pages/Dashboard/Funding';
+import EditDonationRequest from '../pages/Dashboard/EditDonationRequest';
 
 const Router = createBrowserRouter([
     {
@@ -84,6 +85,7 @@ const Router = createBrowserRouter([
             { path: 'create-donation-request', element: <CreateDonationRequest /> },
             { path: 'my-donation-requests', element: <MyDonationRequests /> },
 
+
             // Admin-only
             { path: 'all-users', element: <AllUsers /> },
             { path: 'all-blood-donation-request', element: <AllDonations /> },
@@ -93,7 +95,8 @@ const Router = createBrowserRouter([
             // All roles (Funding Page)
             { path: 'funding', element: <Funding /> }
         ]
-    }
+    },
+    { path: 'edit-donation-request/:id', element: <EditDonationRequest /> },
 ]);
 
 export default Router;

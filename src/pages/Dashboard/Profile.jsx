@@ -16,7 +16,7 @@ const Profile = () => {
         queryKey: ["user-profile", user?.email],
         enabled: !!user?.email && !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get(`/users?email=${user.email}`);
+            const res = await axiosSecure.get(`/get-users?email=${user.email}`);
             return res.data;
         },
     });
@@ -34,8 +34,9 @@ const Profile = () => {
 
     const handleSave = async () => {
         try {
-            const res = await axiosSecure.put(`/users/update/${userProfile._id}`, formState);
-            if (res.data.modifiedCount > 0) {
+            const res = await axiosSecure.put(`/api/profile?email=${userProfile.email}`, formState);
+            console.log(res.data)
+            if (res.data.result.modifiedCount > 0) {
                 Swal.fire({
                     icon: "success",
                     title: "Updated!",
