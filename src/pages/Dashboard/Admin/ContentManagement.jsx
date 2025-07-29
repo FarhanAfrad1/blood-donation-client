@@ -15,7 +15,7 @@ const ContentManagement = () => {
         enabled: !!axiosSecure,
         queryFn: async () => {
             // Assumes server has an admin endpoint to return all blogs
-            const res = await axiosSecure.get('/blogs/admin');
+            const res = await axiosSecure.get('/api/blogs/admin');
             return res.data;
         },
     });

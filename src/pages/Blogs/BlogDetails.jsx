@@ -8,17 +8,17 @@ const BlogDetails = () => {
     const { id } = useParams();
     const axiosPublic = useAxiosPublic();
 
-    // const { data: blog = {}, isLoading, error } = useQuery({
-    //     queryKey: ["blog", id],
-    //     enabled: !!id,
-    //     queryFn: async () => {
-    //         const res = await axiosPublic.get(`/blogs/${id}`);
-    //         return res.data;
-    //     },
-    // });
+    const { data: blog = {}, isLoading, error } = useQuery({
+        queryKey: ["blog", id],
+        enabled: !!id,
+        queryFn: async () => {
+            const res = await axiosPublic.get(`/blogs/${id}`);
+            return res.data;
+        },
+    });
 
-    // if (isLoading) return <div className="p-6 text-center">Loading...</div>;
-    // if (error) return <div className="p-6 text-center text-red-500">Failed to load blog.</div>;
+    if (isLoading) return <div className="p-6 text-center">Loading...</div>;
+    if (error) return <div className="p-6 text-center text-red-500">Failed to load blog.</div>;
 
     return (
         <div className="max-w-3xl mx-auto px-4 py-8">

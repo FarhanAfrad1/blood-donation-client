@@ -50,7 +50,7 @@ const AddBlog = () => {
             return Swal.fire('Missing Fields', 'Please fill all fields.', 'error');
         }
         try {
-            const res = await axiosSecure.post('/blogs', form);
+            const res = await axiosSecure.post('/api/blogs', form);
             if (res.data.insertedId) {
                 Swal.fire('Created!', 'Blog created successfully.', 'success');
                 navigate('/dashboard/content-management');

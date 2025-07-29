@@ -10,7 +10,7 @@ const Blogs = () => {
     const { data: blogs = [], isLoading, error } = useQuery({
         queryKey: ["blogs"],
         queryFn: async () => {
-            const res = await axiosPublic.get("/blogs");
+            const res = await axiosPublic.get("/api/blogs");
             return res.data;
         },
     });
