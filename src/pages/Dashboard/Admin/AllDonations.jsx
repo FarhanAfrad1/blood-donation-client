@@ -17,7 +17,7 @@ const AllDonations = () => {
         queryKey: ["all-donations"],
         enabled: !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get("/all-donations");
+            const res = await axiosSecure.get("/api/get-donations-admin");
             return res.data;
         },
     });
@@ -32,7 +32,7 @@ const AllDonations = () => {
         });
         if (result.isConfirmed) {
             try {
-                const res = await axiosSecure.patch(`/donations/${id}/status`, { status: newStatus });
+                const res = await axiosSecure.patch(`/api/donations/${id}/status`, { status: newStatus });
                 if (res.data.modifiedCount > 0) {
                     Swal.fire("Updated", `Status changed to "${newStatus}".`, "success");
                     refetch();
