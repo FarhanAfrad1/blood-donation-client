@@ -1,26 +1,26 @@
-// src/pages/Dashboard/Admin/ContentManagement.jsx
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import useAxiosSecure from '../../../Hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
+import AuthContext from '../../../Auth/AuthContext';
+import useUserRole from '../../../Hooks/useUserRole';
 
 const ContentManagement = () => {
     const axiosSecure = useAxiosSecure();
-    const [filter, setFilter] = useState('all'); // all, draft, published
+    const { user } = useContext(AuthContext);
+    const { role } = useUserRole();
+    const [filter, setFilter] = useState('all');
 
-    // Fetch all blogs (admin-only)
     const { data: blogs = [], isLoading, refetch } = useQuery({
         queryKey: ['all-blogs'],
         enabled: !!axiosSecure,
         queryFn: async () => {
-            // Assumes server has an admin endpoint to return all blogs
             const res = await axiosSecure.get('/api/blogs/admin');
             return res.data;
         },
     });
 
-    // Confirmation + action helpers
     const confirmAction = async ({ id, action }) => {
         const titles = {
             publish: 'Publish this blog?',
@@ -57,12 +57,10 @@ const ContentManagement = () => {
                 Swal.fire('Notice', 'No changes were made.', 'info');
             }
         } catch (err) {
-            console.log(err)
             Swal.fire('Error', 'Operation failed.', 'error');
         }
     };
 
-    // Filter blogs locally
     const displayed = blogs.filter(blog =>
         filter === 'all' ? true : blog.status === filter
     );
@@ -100,7 +98,7 @@ const ContentManagement = () => {
                                 <th>#</th>
                                 <th>Title</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+                                {role === 'admin' && <th>Actions</th>}
                             </tr>
                         </thead>
                         <tbody>
@@ -110,35 +108,36 @@ const ContentManagement = () => {
                                     <td>{b.title}</td>
                                     <td className="capitalize">
                                         <span
-                                            className={`badge badge-${b.status === 'published' ? 'success' : 'warning'
-                                                }`}
+                                            className={`badge badge-${b.status === 'published' ? 'success' : 'warning'}`}
                                         >
                                             {b.status}
                                         </span>
                                     </td>
-                                    <td className="flex flex-wrap gap-2">
-                                        {b.status === 'draft' ? (
+                                    {role === 'admin' && (
+                                        <td className="flex flex-wrap gap-2">
+                                            {b.status === 'draft' ? (
+                                                <button
+                                                    className="btn btn-sm btn-success"
+                                                    onClick={() => confirmAction({ id: b._id, action: 'publish' })}
+                                                >
+                                                    Publish
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    className="btn btn-sm btn-warning"
+                                                    onClick={() => confirmAction({ id: b._id, action: 'unpublish' })}
+                                                >
+                                                    Unpublish
+                                                </button>
+                                            )}
                                             <button
-                                                className="btn btn-sm btn-success"
-                                                onClick={() => confirmAction({ id: b._id, action: 'publish' })}
+                                                className="btn btn-sm btn-error"
+                                                onClick={() => confirmAction({ id: b._id, action: 'delete' })}
                                             >
-                                                Publish
+                                                Delete
                                             </button>
-                                        ) : (
-                                            <button
-                                                className="btn btn-sm btn-warning"
-                                                onClick={() => confirmAction({ id: b._id, action: 'unpublish' })}
-                                            >
-                                                Unpublish
-                                            </button>
-                                        )}
-                                        <button
-                                            className="btn btn-sm btn-error"
-                                            onClick={() => confirmAction({ id: b._id, action: 'delete' })}
-                                        >
-                                            Delete
-                                        </button>
-                                    </td>
+                                        </td>
+                                    )}
                                 </tr>
                             ))}
                         </tbody>

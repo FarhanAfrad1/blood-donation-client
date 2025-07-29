@@ -8,7 +8,7 @@ const VolunteerAllDonations = () => {
     const axiosSecure = useAxiosSecure();
     const [filter, setFilter] = useState("all");
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 4;
+    const itemsPerPage = 3;
 
     const { data: requests = [], isLoading, refetch } = useQuery({
         queryKey: ['all-donations'],

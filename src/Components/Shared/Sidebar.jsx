@@ -1,8 +1,11 @@
 // src/Components/Shared/Sidebar.jsx
 import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router';
-import { FaHome, FaUser, FaPlus, FaList, FaUsers, FaFileAlt, FaCoins, FaSignOutAlt } from 'react-icons/fa';
-import useUserRole from '../../Hooks/useUserRole'; // <-- This uses TanStack + AxiosSecure
+import {
+    FaHome, FaUser, FaPlus, FaList,
+    FaUsers, FaFileAlt, FaCoins, FaSignOutAlt
+} from 'react-icons/fa';
+import useUserRole from '../../Hooks/useUserRole';
 import AuthContext from '../../Auth/AuthContext';
 import Swal from 'sweetalert2';
 
@@ -26,18 +29,19 @@ const Sidebar = () => {
                     .then(() => {
                         Swal.fire('Logged out!', 'You have been logged out.', 'success').then(() => {
                             navigate('/', { replace: true });
-                        })
+                        });
                     })
                     .catch((err) => {
                         Swal.fire('Error', err.message, 'error');
                     });
             }
         });
+    };
 
-    }
-    // if (isLoading) {
-    //     return <div className="p-6">Loading...</div>;
-    // }
+    const handleDrawerClose = () => {
+        const drawerCheckbox = document.getElementById('dashboard-drawer');
+        if (drawerCheckbox) drawerCheckbox.checked = false;
+    };
 
     return (
         <div className="w-72 min-h-screen bg-base-200 p-6 space-y-4 shadow-lg">
@@ -45,11 +49,10 @@ const Sidebar = () => {
 
             {/* Common for All Roles */}
             <div className='grid grid-cols-1'>
-
-                <NavLink to="/dashboard" className="btn btn-ghost justify-start">
+                <NavLink to="/dashboard" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                     <FaHome className="mr-2" /> Home
                 </NavLink>
-                <NavLink to="/dashboard/profile" className="btn btn-ghost justify-start">
+                <NavLink to="/dashboard/profile" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                     <FaUser className="mr-2" /> Profile
                 </NavLink>
             </div>
@@ -57,10 +60,10 @@ const Sidebar = () => {
             {/* Donor */}
             {role === 'donor' && (
                 <div className='grid grid-cols-1'>
-                    <NavLink to="/dashboard/create-donation-request" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/create-donation-request" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaPlus className="mr-2" /> Create Request
                     </NavLink>
-                    <NavLink to="/dashboard/my-donation-requests" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/my-donation-requests" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaList className="mr-2" /> My Requests
                     </NavLink>
                 </div>
@@ -69,16 +72,16 @@ const Sidebar = () => {
             {/* Admin */}
             {role === 'admin' && (
                 <div className='grid grid-cols-1'>
-                    <NavLink to="/dashboard/all-users" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/all-users" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaUsers className="mr-2" /> All Users
                     </NavLink>
-                    <NavLink to="/dashboard/all-blood-donation-request" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/all-blood-donation-request" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaList className="mr-2" /> All Requests
                     </NavLink>
-                    <NavLink to="/dashboard/content-management" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/content-management" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaFileAlt className="mr-2" /> Blog Manage
                     </NavLink>
-                    <NavLink to="/dashboard/content-management/add-blog" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/content-management/add-blog" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaPlus className="mr-2" /> Add Blog
                     </NavLink>
                 </div>
@@ -87,18 +90,21 @@ const Sidebar = () => {
             {/* Volunteer */}
             {role === 'volunteer' && (
                 <>
-                    <NavLink to="/dashboard/all-blood-donation-request" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/all-blood-donation-request" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaList className="mr-2" /> All Requests
                     </NavLink>
-                    <NavLink to="/dashboard/content-management" className="btn btn-ghost justify-start">
+                    <NavLink to="/dashboard/content-management" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                         <FaFileAlt className="mr-2" /> Blog Manage
                     </NavLink>
                 </>
             )}
-            <NavLink to="/dashboard/funding" className="btn btn-ghost justify-start">
+
+            {/* Funding (All roles) */}
+            <NavLink to="/dashboard/funding" onClick={handleDrawerClose} className="btn btn-ghost justify-start">
                 <FaCoins className="mr-2" /> Funding
             </NavLink>
-            {/* Logout Button */}
+
+            {/* Logout */}
             <div className="pt-6 border-t border-base-300">
                 <button
                     onClick={handleLogout}
