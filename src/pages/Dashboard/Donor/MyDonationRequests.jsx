@@ -27,6 +27,27 @@ const MyDonationRequests = () => {
         },
     });
 
+    // Update status helper
+    const handleStatusChange = async (id, newStatus) => {
+        const result = await Swal.fire({
+            title: `Mark as ${newStatus}?`,
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Yes",
+        });
+        if (result.isConfirmed) {
+            try {
+                const res = await axiosSecure.patch(`/api/donations/${id}/status`, { status: newStatus });
+                if (res.data.modifiedCount > 0) {
+                    Swal.fire("Updated", `Status changed to "${newStatus}".`, "success");
+                    refetch();
+                }
+            } catch (err) {
+                console.log(err)
+                Swal.fire("Error", "Could not update status.", "error");
+            }
+        }
+    };
     const handleDelete = async (id) => {
         const result = await Swal.fire({
             title: "Are you sure?",
@@ -108,24 +129,52 @@ const MyDonationRequests = () => {
                                                 {req.status}
                                             </span>
                                         </td>
-                                        <td className="flex gap-2">
+
+                                        <td className="flex flex-wrap gap-2">
+                                            {/* Status buttons */}
                                             {req.status === "pending" && (
+                                                <button
+                                                    className="btn btn-xs btn-primary"
+                                                    onClick={() => handleStatusChange(req._id, "inprogress")}
+                                                >
+                                                    Start
+                                                </button>
+                                            )}
+                                            {req.status === "inprogress" && (
                                                 <>
-                                                    <Link to={`/edit-donation-request/${req._id}`} className="btn btn-sm btn-warning">
-                                                        Edit
-                                                    </Link>
                                                     <button
-                                                        className="btn btn-sm btn-error"
-                                                        onClick={() => handleDelete(req._id)}
+                                                        className="btn btn-xs btn-success"
+                                                        onClick={() => handleStatusChange(req._id, "done")}
                                                     >
-                                                        Delete
+                                                        Done
+                                                    </button>
+                                                    <button
+                                                        className="btn btn-xs btn-error"
+                                                        onClick={() => handleStatusChange(req._id, "canceled")}
+                                                    >
+                                                        Cancel
                                                     </button>
                                                 </>
                                             )}
+
+                                            <Link
+                                                to={`/dashboard/edit-request/${req._id}`}
+                                                className="btn btn-xs btn-warning"
+                                            >
+                                                Edit
+                                            </Link>
+                                            {/* Delete */}
+                                            <button
+                                                className="btn btn-xs btn-error"
+                                                onClick={() => handleDelete(req._id)}
+                                            >
+                                                Delete
+                                            </button>
                                             {req.status !== "pending" && (
                                                 <span className="text-xs text-gray-400">Locked</span>
                                             )}
                                         </td>
+
                                     </tr>
                                 ))}
                             </tbody>

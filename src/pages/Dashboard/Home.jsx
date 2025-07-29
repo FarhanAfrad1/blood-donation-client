@@ -15,7 +15,7 @@ const DashboardHome = () => {
 
     const { data: stats = {}, isLoading: statsLoading } = useQuery({
         queryKey: ['admin-stats'],
-        enabled: role === 'admin',
+        enabled: role === 'admin' || role === "volunteer",
         queryFn: async () => {
             const res = await axiosSecure.get('/api/admin-dashboard-stats');
             return res.data;
@@ -123,11 +123,27 @@ const DashboardHome = () => {
             )}
 
             {/* Volunteer Welcome */}
-            {role === 'volunteer' && (
-                <p className="mt-4 text-lg text-gray-700">
-                    You are authorized to manage blood requests and blog content.
-                </p>
-            )}
+            {
+                role === "volunteer" && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="card bg-base-100 border shadow p-6 text-center">
+                            <FaUsers className="text-4xl text-blue-500 mx-auto mb-2" />
+                            <p className="text-xl font-semibold">Total Users</p>
+                            <p className="text-3xl">{stats.usersCount}</p>
+                        </div>
+                        <div className="card bg-base-100 border shadow p-6 text-center">
+                            <FaTint className="text-4xl text-red-500 mx-auto mb-2" />
+                            <p className="text-xl font-semibold">Total Requests</p>
+                            <p className="text-3xl">{stats.donationsCount}</p>
+                        </div>
+                        <div className="card bg-base-100 border shadow p-6 text-center">
+                            <FaCoins className="text-4xl text-yellow-500 mx-auto mb-2" />
+                            <p className="text-xl font-semibold">Total Funds</p>
+                            <p className="text-3xl">${stats.totalFundAmount}</p>
+                        </div>
+                    </div>
+                )
+            }
         </div>
     );
 };

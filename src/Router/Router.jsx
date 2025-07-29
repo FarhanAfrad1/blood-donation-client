@@ -27,12 +27,12 @@ import Profile from '../pages/Dashboard/Profile';
 import CreateDonationRequest from '../pages/Dashboard/Donor/CreateDonationRequest';
 import MyDonationRequests from '../pages/Dashboard/Donor/MyDonationRequests';
 import AllUsers from '../pages/Dashboard/Admin/AllUsers';
-import AllDonations from '../pages/Dashboard/Admin/AllDonations';
 import ContentManagement from '../pages/Dashboard/Admin/ContentManagement';
 import AddBlog from '../pages/Dashboard/Admin/AddBlog';
 import Funding from '../pages/Dashboard/Funding';
 import EditDonationRequest from '../pages/Dashboard/EditDonationRequest';
 import FundCheckoutWrapper from '../pages/Funding/FundCheckoutWrapper';
+import AllDonationsRouter from '../pages/Dashboard/AllDonationsRouter';
 
 const Router = createBrowserRouter([
     {
@@ -89,9 +89,11 @@ const Router = createBrowserRouter([
 
             // Admin-only
             { path: 'all-users', element: <AllUsers /> },
-            { path: 'all-blood-donation-request', element: <AllDonations /> },
+            { path: 'all-blood-donation-request', element: <AllDonationsRouter /> },
             { path: 'content-management', element: <ContentManagement /> },
             { path: 'content-management/add-blog', element: <AddBlog /> },
+
+
 
             // All roles (Funding Page)
             { path: 'funding', element: <Funding /> },
