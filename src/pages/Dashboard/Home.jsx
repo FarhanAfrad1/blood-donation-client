@@ -5,11 +5,13 @@ import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useQuery } from '@tanstack/react-query';
 import { FaUsers, FaCoins, FaTint } from 'react-icons/fa';
 import AuthContext from '../../Auth/AuthContext';
+import { useNavigate } from 'react-router';
 
 const DashboardHome = () => {
     const { user } = useContext(AuthContext);
     const { role, isLoading: roleLoading } = useUserRole();
     const axiosSecure = useAxiosSecure();
+    const navigate = useNavigate();
 
     const { data: stats = {}, isLoading: statsLoading } = useQuery({
         queryKey: ['admin-stats'],
@@ -20,23 +22,38 @@ const DashboardHome = () => {
         }
     });
 
-    const { data: recentDonations = [] } = useQuery({
-        queryKey: ['my-donations'],
-        enabled: role === 'donor',
+    const {
+        data: recentDonations = [],
+    } = useQuery({
+        queryKey: ["my-donation-requests", user?.email],
+        enabled: !!user?.email && !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get('/api/donations');
-            return res.data.slice(-3).reverse(); // Get 3 most recent
-        }
+            const res = await axiosSecure.get(`/api/donations?email=${user.email}`);
+            return res.data.slice(-3).reverse();
+        },
     });
+    console.log(recentDonations);
+    const { data: userProfile = {}, isLoading } = useQuery({
+        queryKey: ["user-profile", user?.email],
+        enabled: !!user?.email && !!axiosSecure,
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/get-users?email=${user.email}`);
+            return res.data;
+        },
+    });
+
+
 
     if (roleLoading || (role === 'admin' && statsLoading)) {
         return <div className="p-6">Loading...</div>;
     }
 
+    if (isLoading) return <div className="p-6">Loading User...</div>;
+
     return (
         <div>
             <h2 className="text-3xl font-bold mb-6 text-primary">
-                Welcome, {user?.displayName || user?.email}
+                Welcome, {userProfile?.name || user?.email}
             </h2>
 
             {/* Admin Stats */}
@@ -83,14 +100,22 @@ const DashboardHome = () => {
                                     <tbody>
                                         {recentDonations.map((donation, index) => (
                                             <tr key={index}>
-                                                <td>{new Date(donation.requestDate).toLocaleDateString()}</td>
-                                                <td>{donation.patientName}</td>
+                                                <td>{new Date(donation.donationDate).toLocaleDateString()}</td>
+                                                <td>{donation.recipientName}</td>
                                                 <td>{donation.hospitalName}</td>
                                                 <td className="capitalize">{donation.status}</td>
                                             </tr>
                                         ))}
                                     </tbody>
                                 </table>
+                            </div>
+                            <div className="mt-4 text-right">
+                                <button
+                                    className="btn btn-outline btn-primary"
+                                    onClick={() => navigate('/dashboard/my-donation-requests')}
+                                >
+                                    View My All Requests
+                                </button>
                             </div>
                         </div>
                     )}

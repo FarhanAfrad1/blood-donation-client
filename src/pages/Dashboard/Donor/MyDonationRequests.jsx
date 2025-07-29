@@ -1,5 +1,5 @@
 // src/pages/Dashboard/MyDonationRequests.jsx
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import AuthContext from "../../../Auth/AuthContext";
 import Swal from "sweetalert2";
@@ -9,6 +9,10 @@ import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 const MyDonationRequests = () => {
     const { user } = useContext(AuthContext);
     const axiosSecure = useAxiosSecure();
+
+    const [filter, setFilter] = useState("all");
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 3;
 
     const {
         data: requests = [],
@@ -46,6 +50,15 @@ const MyDonationRequests = () => {
         }
     };
 
+    const filteredRequests = filter === "all" ? requests : requests.filter(req => req.status === filter);
+    const totalPages = Math.ceil(filteredRequests.length / itemsPerPage);
+    const paginatedRequests = filteredRequests.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+    const handleFilterChange = (status) => {
+        setFilter(status);
+        setCurrentPage(1);
+    };
+
     return (
         <div className="max-w-6xl mx-auto px-4 py-8">
             <h2 className="text-2xl font-semibold mb-6 text-primary">My Donation Requests</h2>
@@ -55,56 +68,84 @@ const MyDonationRequests = () => {
             ) : requests.length === 0 ? (
                 <p className="text-center">You have no donation requests.</p>
             ) : (
-                <div className="overflow-x-auto">
-                    <table className="table table-zebra w-full">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Patient</th>
-                                <th>Blood</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {requests.map((req, idx) => (
-                                <tr key={req._id}>
-                                    <td>{idx + 1}</td>
-                                    <td>
-                                        {req.patientName} <br />
-                                        <small>{req.hospitalName}</small>
-                                    </td>
-                                    <td>{req.bloodGroup}</td>
-                                    <td>{new Date(req.donationDate).toLocaleString()}</td>
-                                    <td>
-                                        <span className={`badge badge-${req.status === "pending" ? "info" : "success"}`}>
-                                            {req.status}
-                                        </span>
-                                    </td>
-                                    <td className="flex gap-2">
-                                        {req.status === "pending" && (
-                                            <>
-                                                <Link to={`/edit-donation-request/${req._id}`} className="btn btn-sm btn-warning">
-                                                    Edit
-                                                </Link>
-                                                <button
-                                                    className="btn btn-sm btn-error"
-                                                    onClick={() => handleDelete(req._id)}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </>
-                                        )}
-                                        {req.status !== "pending" && (
-                                            <span className="text-xs text-gray-400">Locked</span>
-                                        )}
-                                    </td>
+                <>
+                    <div className="flex gap-2 mb-4">
+                        {['all', 'pending', 'inprogress', 'done', 'canceled'].map(status => (
+                            <button
+                                key={status}
+                                className={`btn btn-sm ${filter === status ? 'btn-primary' : 'btn-outline'}`}
+                                onClick={() => handleFilterChange(status)}
+                            >
+                                {status.charAt(0).toUpperCase() + status.slice(1)}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="overflow-x-auto">
+                        <table className="table table-zebra w-full">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Patient</th>
+                                    <th>Blood</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
+                            </thead>
+                            <tbody>
+                                {paginatedRequests.map((req, idx) => (
+                                    <tr key={req._id}>
+                                        <td>{(currentPage - 1) * itemsPerPage + idx + 1}</td>
+                                        <td>
+                                            {req.recipientName} <br />
+                                            <small>hospital:{" "}{req.hospitalName}</small>
+                                        </td>
+                                        <td>{req.bloodGroup}</td>
+                                        <td>{new Date(req.donationDate).toLocaleDateString()}</td>
+                                        <td>
+                                            <span className={`badge badge-${req.status === "pending" ? "info" : req.status === "inprogress" ? "warning" : req.status === "done" ? "success" : "error"}`}>
+                                                {req.status}
+                                            </span>
+                                        </td>
+                                        <td className="flex gap-2">
+                                            {req.status === "pending" && (
+                                                <>
+                                                    <Link to={`/edit-donation-request/${req._id}`} className="btn btn-sm btn-warning">
+                                                        Edit
+                                                    </Link>
+                                                    <button
+                                                        className="btn btn-sm btn-error"
+                                                        onClick={() => handleDelete(req._id)}
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </>
+                                            )}
+                                            {req.status !== "pending" && (
+                                                <span className="text-xs text-gray-400">Locked</span>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {totalPages > 1 && (
+                        <div className="mt-4 flex justify-center gap-2">
+                            {[...Array(totalPages)].map((_, i) => (
+                                <button
+                                    key={i}
+                                    className={`btn btn-sm ${currentPage === i + 1 ? 'btn-primary' : 'btn-outline'}`}
+                                    onClick={() => setCurrentPage(i + 1)}
+                                >
+                                    {i + 1}
+                                </button>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
+                    )}
+                </>
             )}
         </div>
     );
