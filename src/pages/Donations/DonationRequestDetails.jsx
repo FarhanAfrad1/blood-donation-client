@@ -17,7 +17,7 @@ const DonationRequestDetails = () => {
         queryKey: ["donation-request-details", id],
         enabled: !!id && !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get(`/donation-requests/${id}`);
+            const res = await axiosSecure.get(`/api/donations/${id}`);
             return res.data;
         },
     });
@@ -39,7 +39,7 @@ const DonationRequestDetails = () => {
 
         if (result.isConfirmed) {
             try {
-                const res = await axiosSecure.patch(`/donations/${id}/status`, { status: "inprogress" });
+                const res = await axiosSecure.patch(`/api/donations/${id}/status`, { status: "inprogress" });
                 if (res.data.modifiedCount > 0) {
                     Swal.fire("Success", "Donation status updated to In Progress.", "success");
                     refetch();

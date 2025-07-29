@@ -11,7 +11,7 @@ const DonationRequests = () => {
     const { data: requests = [], isLoading, error } = useQuery({
         queryKey: ['public-donations'],
         queryFn: async () => {
-            const res = await axiosPublic.get('/api/all-donations');
+            const res = await axiosPublic.get('/api/all-donations/public');
             return res.data;
         }
     });

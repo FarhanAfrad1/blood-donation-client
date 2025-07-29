@@ -6,7 +6,7 @@ const Home = () => {
     return (
         <div className="space-y-16">
 
-            {/* 🔴 Hero Section */}
+
             <section className="bg-gradient-to-r from-red-100 to-white py-16 text-center rounded-xl shadow">
                 <h1 className="text-4xl md:text-5xl font-bold text-red-700 mb-6">
                     Be a Hero, Donate Blood, Save Lives
@@ -24,7 +24,7 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* ❤️ Featured Section */}
+
             <section className="text-center">
                 <h2 className="text-3xl font-semibold mb-10 text-primary">Why Donate Blood?</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -46,7 +46,7 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* 📞 Contact Section */}
+
             <section className="bg-base-200 p-10 rounded-xl shadow">
                 <h2 className="text-3xl font-semibold mb-6 text-center">Contact Us</h2>
                 <div className="grid md:grid-cols-2 gap-8">
