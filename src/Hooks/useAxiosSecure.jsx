@@ -31,7 +31,7 @@ const useAxiosSecure = () => {
     //     createInstance();
     // }, [user]);
     const instance = axios.create({
-        baseURL: "http://localhost:3000", // change to your deployed API baseURL in production
+        baseURL: "https://bood-donor-project-sever.vercel.app", // change to your deployed API baseURL in production
         headers: {
             authorization: `Bearer ${user.accessToken}`,
         },

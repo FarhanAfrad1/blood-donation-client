@@ -3,7 +3,7 @@ import axios from "axios";
 
 const useAxiosPublic = () => {
     const instance = axios.create({
-        baseURL: "http://localhost:3000",
+        baseURL: "https://bood-donor-project-sever.vercel.app",
     });
 
     return instance;
