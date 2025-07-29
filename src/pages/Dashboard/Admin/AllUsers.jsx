@@ -21,22 +21,22 @@ const AllUsers = () => {
     const handleAction = async (email, action) => {
         const actionMap = {
             block: {
-                url: `/users/block/${email}`,
+                url: `/api/users/block/${email}`,
                 confirmText: 'Block this user?',
                 successMsg: 'User has been blocked.'
             },
             unblock: {
-                url: `/users/unblock/${email}`,
+                url: `/api/users/unblock/${email}`,
                 confirmText: 'Unblock this user?',
                 successMsg: 'User has been unblocked.'
             },
             makeVolunteer: {
-                url: `/users/make-volunteer/${email}`,
+                url: `/api/users/make-volunteer/${email}`,
                 confirmText: 'Make this user a volunteer?',
                 successMsg: 'User is now a volunteer.'
             },
             makeAdmin: {
-                url: `/users/make-admin/${email}`,
+                url: `/api/users/make-admin/${email}`,
                 confirmText: 'Make this user an admin?',
                 successMsg: 'User is now an admin.'
             },
