@@ -8,14 +8,15 @@ const PrivateRoute = ({ children }) => {
     const location = useLocation();
     console.log(location)
     console.log(loading, user)
+    if (user) {
+        return children;
+    }
     if (loading) {
         return <div className='h-screen w-screen flex justify-center items-center'>
             <span className="loading loading-bars loading-xl"></span>
         </div>
     }
-    if (user) {
-        return children;
-    }
+
     return <Navigate to='/login' state={location.pathname}></Navigate>
 };
 

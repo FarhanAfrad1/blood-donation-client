@@ -12,7 +12,7 @@ const AllUsers = () => {
         queryKey: ['all-users'],
         enabled: !!axiosSecure,
         queryFn: async () => {
-            const res = await axiosSecure.get('/users');
+            const res = await axiosSecure.get('/api/users');
             return res.data;
         },
     });

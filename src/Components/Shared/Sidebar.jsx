@@ -24,8 +24,9 @@ const Sidebar = () => {
             if (result.isConfirmed) {
                 userLogout()
                     .then(() => {
-                        Swal.fire('Logged out!', 'You have been logged out.', 'success');
-                        navigate('/');
+                        Swal.fire('Logged out!', 'You have been logged out.', 'success').then(() => {
+                            navigate('/', { replace: true });
+                        })
                     })
                     .catch((err) => {
                         Swal.fire('Error', err.message, 'error');
